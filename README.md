@@ -4,7 +4,7 @@ ITMC212 Object-Oriented Programming final project: refactor the professor-provid
 
 ## Current status
 
-Repository setup is ready. The original Java source has not yet been uploaded, and refactoring has not started. The group must audit the baseline and agree on the design before dividing implementation tasks.
+Repository setup is ready. The original professor-provided Java source is preserved in legacy/UniversityLegacySystem.java. Refactoring has not started. The group must audit the baseline and agree on the design before dividing implementation tasks.
 
 ## Scope
 
@@ -19,25 +19,26 @@ Use pure console-based Java with the standard JDK and no external libraries. Imp
 | README.md | Project overview and setup |
 | CONTRIBUTING.md | Beginner GitHub workflow and task log |
 | docs/ | Documentation outline, audit worksheet, and AI-use record |
+| legacy/UniversityLegacySystem.java | Original professor-provided program for audit and comparison |
 | .gitignore | Excludes compiled Java output and local IDE files |
 
-Planned: preserve the supplied source in legacy/UniversityLegacySystem.java and place the refactored application in src/ once the group agrees on the design. These source folders are not populated yet.
+Keep the original source in legacy/ unchanged for comparison. Place the refactored application in src/ once the group agrees on the design; that folder is not populated yet.
 
 ## Getting started
 
 1. Install a JDK, Git, and VS Code with Extension Pack for Java.
 2. Clone this repository in VS Code using Git: Clone.
 3. Read [the collaboration guide](CONTRIBUTING.md).
-4. Once the original source is added, run it and record findings using [the audit worksheet](docs/README.md).
+4. Run the original source and record findings using [the audit worksheet](docs/README.md).
 
-After the baseline is added, compile and run it from the repository root:
+Compile and run the original program from the repository root:
 
 ```sh
 javac -d out/legacy legacy/UniversityLegacySystem.java
 java -cp out/legacy UniversityLegacySystem
 ```
 
-These commands are provided for the planned baseline location. Compilation has not been verified in this setup.
+Compilation has not been verified in this setup.
 
 ## Deliverables
 
