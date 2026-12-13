@@ -18,6 +18,14 @@ public class TeachingAssistant extends Student {
     public String getAssignedCourse() { return assignedCourse; }
     public double getMonthlyStipend() { return monthlyStipend; }
 
+    /** Used by menu option 7. Refuses a negative stipend. */
+    public void setMonthlyStipend(double monthlyStipend) {
+        if (monthlyStipend < 0) {
+            throw new IllegalArgumentException("Stipend cannot be negative.");
+        }
+        this.monthlyStipend = monthlyStipend;
+    }
+
     @Override
     public void registerToSystem() {
         System.out.println("[REG] Teaching Assistant " + getFullName() + " assigned to assist " + assignedCourse);

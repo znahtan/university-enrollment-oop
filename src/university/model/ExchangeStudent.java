@@ -19,6 +19,11 @@ public class ExchangeStudent extends Student {
     public String getHomeUniversity() { return homeUniversity; }
     public String getVisaStatus() { return visaStatus; }
 
+    /** Used by menu option 7. Only this method can change the visa status. */
+    public void setVisaStatus(String visaStatus) {
+        this.visaStatus = Objects.requireNonNull(visaStatus, "visaStatus");
+    }
+
     /** One place for the visa rule, used by enroll and clearance. */
     private boolean isVisaActive() {
         return visaStatus.equalsIgnoreCase("ACTIVE");

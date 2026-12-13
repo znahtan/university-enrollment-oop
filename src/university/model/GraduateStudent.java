@@ -18,6 +18,12 @@ public class GraduateStudent extends Student {
 
     public String getThesisTopic() { return thesisTopic; }
 
+    /** Used by menu option 7. Only this method can change the thesis topic. */
+    public void setThesisTopic(String thesisTopic) {
+        this.thesisTopic = Objects.requireNonNull(thesisTopic, "thesisTopic");
+    }
+
+
     @Override
     public void registerToSystem() {
         System.out.println("[REG] Grad Student " + getFullName() + " (" + getId() + ") | Thesis: " + thesisTopic);
