@@ -75,6 +75,10 @@ public class ExchangeStudent extends Student implements SpecialUpdatable {
 
     @Override
     public void processPayment(double amount) {
+        if (amount <= 0) {
+            System.out.println("[ERROR] Invalid payment amount.");
+            return;
+        }
         setBalance(getBalance() - amount);
         System.out.println("[BILLING] Foreign wire/cash payment of PHP " + amount + ". Remaining: PHP " + getBalance());
     }

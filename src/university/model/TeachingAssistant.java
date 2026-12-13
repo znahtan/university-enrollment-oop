@@ -70,6 +70,10 @@ public class TeachingAssistant extends Student implements SpecialUpdatable {
 
     @Override
     public void processPayment(double amount) {
+        if (amount <= 0) {
+            System.out.println("[ERROR] Invalid payment amount.");
+            return;
+        }
         setBalance(getBalance() - amount);
         System.out.println("[BILLING] TA Ledger adjusted by PHP " + amount + ". Net Balance: PHP " + getBalance());
     }

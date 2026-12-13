@@ -59,6 +59,10 @@ public class ExternalAuditor extends Person
 
     @Override
     public void processPayment(double amount) {
+        if (amount <= 0) {
+            System.out.println("[ERROR] Invalid payment amount.");
+            return;
+        }
         flatFeeBalance -= amount;
         System.out.println("[BILLING] Audit fee paid: PHP " + amount + ". Remaining: PHP " + flatFeeBalance);
     }
