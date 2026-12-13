@@ -6,8 +6,6 @@ import university.capability.SpecialUpdatable;
 
 /** A teaching assistant: studies like a grad student, but the monthly stipend is deducted from tuition. */
 public class TeachingAssistant extends Student implements SpecialUpdatable {
-    private static final double RATE_PER_UNIT = 2800.0;
-    private static final double LAB_AND_LIBRARY_FEE = 6000.0;
 
     private final String assignedCourse;
     private double monthlyStipend = 18000.0;   // not final: grants and option 7 change it
@@ -63,7 +61,7 @@ public class TeachingAssistant extends Student implements SpecialUpdatable {
 
     @Override
     public double calculateTuitionOrStipend() {
-        double grossTuition = (getTotalUnits() * RATE_PER_UNIT) + LAB_AND_LIBRARY_FEE;
+        double grossTuition = (getTotalUnits() * GraduateStudent.RATE_PER_UNIT) + GraduateStudent.LAB_AND_LIBRARY_FEE;
         setBalance(grossTuition - monthlyStipend);
         return getBalance();
     }
