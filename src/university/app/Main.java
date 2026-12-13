@@ -142,6 +142,10 @@ public class Main {
             if (scanner.nextLine().equalsIgnoreCase("y")) {
                 System.out.print(billable.getGrantPrompt());
                 double val = input.readDouble();
+                if (val < 0) {
+                    System.out.println("[ERROR] Grant/discount cannot be negative.");
+                    return;
+                }
                 billable.applyScholarshipOrGrant(val);
                 System.out.println("[ASSESSMENT] Updated Amount: PHP " + billable.calculateTuitionOrStipend());
             }

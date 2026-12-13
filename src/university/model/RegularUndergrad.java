@@ -68,6 +68,10 @@ public class RegularUndergrad extends Student {
 
     @Override
     public void applyScholarshipOrGrant(double percentage) {
+        if (percentage > 1) {
+            System.out.println("[ERROR] Rate must be from 0 to 1 (e.g., 0.20 for 20%).");
+            return;
+        }
         this.discountRate = percentage;
         System.out.println("[GRANT] Applied " + (percentage * 100) + "% discount to " + getFullName());
     }
