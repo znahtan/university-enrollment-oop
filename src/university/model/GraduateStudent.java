@@ -1,9 +1,10 @@
 package university.model;
 
 import java.util.Objects;
+import university.capability.SpecialUpdatable;
 
 /** A graduate student: max 12 units, PHP 2,800 per unit, grant given as a flat amount. */
-public class GraduateStudent extends Student {
+public class GraduateStudent extends Student implements SpecialUpdatable {
     private static final int MAX_UNITS = 12;
     private static final double RATE_PER_UNIT = 2800.0;
     private static final double LAB_AND_LIBRARY_FEE = 6000.0;
@@ -21,6 +22,17 @@ public class GraduateStudent extends Student {
     /** Used by menu option 7. Only this method can change the thesis topic. */
     public void setThesisTopic(String thesisTopic) {
         this.thesisTopic = Objects.requireNonNull(thesisTopic, "thesisTopic");
+    }
+
+    @Override
+    public String getSpecialOption() { return "1"; }
+
+    @Override
+    public String getSpecialPrompt() { return "New Thesis Topic: "; }
+
+    @Override
+    public void applySpecialUpdate(String input) {
+        setThesisTopic(input);
     }
 
 
@@ -75,6 +87,11 @@ public class GraduateStudent extends Student {
     public void applyScholarshipOrGrant(double flatAmount) {
         this.researchGrant = flatAmount;
         System.out.println("[GRANT] Applied research grant of PHP " + flatAmount + " to " + getFullName());
+    }
+
+    @Override
+    public String getGrantPrompt() {
+        return "Enter flat research grant in PHP: ";
     }
 
     @Override

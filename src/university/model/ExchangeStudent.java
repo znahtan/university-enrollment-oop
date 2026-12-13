@@ -1,9 +1,10 @@
 package university.model;
 
 import java.util.Objects;
+import university.capability.SpecialUpdatable;
 
 /** An international exchange student: flat fees, can only enroll while the visa is ACTIVE. */
-public class ExchangeStudent extends Student {
+public class ExchangeStudent extends Student implements SpecialUpdatable {
     private static final double ADMIN_FEE = 5000.0;
     private static final double FOREIGN_STUDENT_SURCHARGE = 7500.0;
 
@@ -22,6 +23,16 @@ public class ExchangeStudent extends Student {
     /** Used by menu option 7. Only this method can change the visa status. */
     public void setVisaStatus(String visaStatus) {
         this.visaStatus = Objects.requireNonNull(visaStatus, "visaStatus");
+    }
+    @Override
+    public String getSpecialOption() { return "2"; }
+
+    @Override
+    public String getSpecialPrompt() { return "New Visa Status: "; }
+
+    @Override
+    public void applySpecialUpdate(String input) {
+        setVisaStatus(input);
     }
 
     /** One place for the visa rule, used by enroll and clearance. */
