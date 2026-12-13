@@ -6,8 +6,8 @@ import university.capability.SpecialUpdatable;
 /** A graduate student: max 12 units, PHP 2,800 per unit, grant given as a flat amount. */
 public class GraduateStudent extends Student implements SpecialUpdatable {
     private static final int MAX_UNITS = 12;
-    private static final double RATE_PER_UNIT = 2800.0;
-    private static final double LAB_AND_LIBRARY_FEE = 6000.0;
+    static final double RATE_PER_UNIT = 2800.0;
+    static final double LAB_AND_LIBRARY_FEE = 6000.0;
 
     private String thesisTopic;          // not final: option 7 can change it later
     private double researchGrant = 0.0;
