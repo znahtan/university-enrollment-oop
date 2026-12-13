@@ -69,6 +69,10 @@ public class ExternalAuditor extends Person
 
     @Override
     public void applyScholarshipOrGrant(double percentage) {
+        if (percentage > 1) {
+            System.out.println("[ERROR] Rate must be from 0 to 1 (e.g., 0.20 for 20%).");
+            return;
+        }
         flatFeeBalance -= (flatFeeBalance * percentage);
         System.out.println("[BILLING] Corporate partner discount applied.");
     }

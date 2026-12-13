@@ -80,6 +80,10 @@ public class TeachingAssistant extends Student implements SpecialUpdatable {
 
     @Override
     public void applyScholarshipOrGrant(double percentage) {
+        if (percentage > 1) {
+            System.out.println("[ERROR] Rate must be from 0 to 1 (e.g., 0.20 for 20%).");
+            return;
+        }
         monthlyStipend += (monthlyStipend * percentage);
         System.out.println("[PAYROLL] Increased TA stipend to PHP " + monthlyStipend);
     }
