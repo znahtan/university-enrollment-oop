@@ -1,9 +1,11 @@
 package university.model;
 
 import java.util.Objects;
+import university.capability.SpecialUpdatable;
+
 
 /** A teaching assistant: studies like a grad student, but the monthly stipend is deducted from tuition. */
-public class TeachingAssistant extends Student {
+public class TeachingAssistant extends Student implements SpecialUpdatable {
     private static final double RATE_PER_UNIT = 2800.0;
     private static final double LAB_AND_LIBRARY_FEE = 6000.0;
 
@@ -24,6 +26,16 @@ public class TeachingAssistant extends Student {
             throw new IllegalArgumentException("Stipend cannot be negative.");
         }
         this.monthlyStipend = monthlyStipend;
+    }
+    @Override
+    public String getSpecialOption() { return "3"; }
+
+    @Override
+    public String getSpecialPrompt() { return "New Monthly Stipend: "; }
+
+    @Override
+    public void applySpecialUpdate(String input) {
+        setMonthlyStipend(Double.parseDouble(input));
     }
 
     @Override
