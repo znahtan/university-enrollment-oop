@@ -15,10 +15,12 @@ import university.model.GraduateStudent;
 import university.model.Person;
 import university.model.RegularUndergrad;
 import university.model.TeachingAssistant;
+import university.util.ConsoleInput;
 
 public class Main {
     private static final List<Person> database = new ArrayList<>();
     private static final Scanner scanner = new Scanner(System.in);
+    private static final ConsoleInput input = new ConsoleInput(scanner);
 
     public static void main(String[] args) {
         database.add(new RegularUndergrad("2026-001", "Maria Santos", "BS Information Technology"));
@@ -121,7 +123,11 @@ public class Main {
             System.out.print("Course Code (e.g., IT202): ");
             String code = scanner.nextLine();
             System.out.print("Units: ");
-            int units = Integer.parseInt(scanner.nextLine());
+            int units = input.readInt();
+            if (units <= 0) {
+                System.out.println("[ERROR] Units must be greater than 0.");
+                return;
+            }
             enrollable.enrollCourse(code, units);
         }
     }
@@ -135,7 +141,7 @@ public class Main {
             System.out.print("Apply Grant/Discount? (y/n): ");
             if (scanner.nextLine().equalsIgnoreCase("y")) {
                 System.out.print(billable.getGrantPrompt());
-                double val = Double.parseDouble(scanner.nextLine());
+                double val = input.readDouble();
                 billable.applyScholarshipOrGrant(val);
                 System.out.println("[ASSESSMENT] Updated Amount: PHP " + billable.calculateTuitionOrStipend());
             }
@@ -147,7 +153,7 @@ public class Main {
         Person person = selectPerson();
         if (person instanceof Billable billable) {
             System.out.print("Enter Payment Amount (PHP): ");
-            double amt = Double.parseDouble(scanner.nextLine());
+            double amt = input.readDouble();
             billable.processPayment(amt);
         }
     }
@@ -166,7 +172,7 @@ public class Main {
     // ----- option 7 -----
     private static void specialUpdate() {
         System.out.print("Enter Record Index to modify special attribute: ");
-        int idx = Integer.parseInt(scanner.nextLine());
+        int idx = input.readInt();
         if (idx < 0 || idx >= database.size()) {
             System.out.println("[ERROR] Invalid index.");
             return;
@@ -196,7 +202,7 @@ public class Main {
     /** Asks for a record number. Returns null (and prints an error) if it is out of range. */
     private static Person selectPerson() {
         System.out.print("Enter Record Index (0 to " + (database.size() - 1) + "): ");
-        int idx = Integer.parseInt(scanner.nextLine());
+        int idx = input.readInt();
         if (idx < 0 || idx >= database.size()) {
             System.out.println("[ERROR] Invalid index.");
             return null;
