@@ -1,49 +1,87 @@
 # University Enrollment & Billing System
 
-ITMC212 Object-Oriented Programming final project: refactor the professor-provided UniversityLegacySystem.java into a modular, maintainable Java application while preserving its console functionality.
+ITMC212 Object-Oriented Programming final project. We refactored the professor-provided `UniversityLegacySystem.java`, a single 583-line file, into a modular Java application with packages, while keeping the same console behavior.
 
-## Current status
+**Group members:** Buen, Elisha Philline N. · España, John Roniel P. · Manaog, Aira Geahna M. · Pitapit, Tristan Hanz D.
 
-Repository setup is ready. The original professor-provided Java source is preserved in legacy/UniversityLegacySystem.java. Refactoring has not started. The group must audit the baseline and agree on the design before dividing implementation tasks.
+## Status
 
-## Scope
+The refactor is complete. All 7 menu options work the same as the legacy program for valid input, and invalid input no longer crashes the program. The code is pure Java (standard JDK only, no external libraries).
 
-Support regular undergraduates, graduate students, international exchange students, teaching assistants, and external auditors. Preserve listing and registration, course enrollment and dropping, tuition and stipend assessment, grants and discounts, payments, records and clearance, and special administrative updates.
+## How to run
 
-Use pure console-based Java with the standard JDK and no external libraries. Improve modularization, encapsulation, capability interfaces, inheritance or composition, and safe polymorphism. Explain the chosen architecture in the manuscript.
+You need JDK 17 or newer. Run these from the repository root:
 
-## Repository guide
+```sh
+javac -d out -sourcepath src src/university/app/Main.java
+java -cp out university.app.Main
+```
 
-| Path | Purpose |
-| --- | --- |
-| README.md | Project overview and setup |
-| CONTRIBUTING.md | Beginner GitHub workflow and task log |
-| docs/ | Documentation outline, audit worksheet, and AI-use record |
-| legacy/UniversityLegacySystem.java | Original professor-provided program for audit and comparison |
-| .gitignore | Excludes compiled Java output and local IDE files |
-
-Keep the original source in legacy/ unchanged for comparison. Place the refactored application in src/ once the group agrees on the design; that folder is not populated yet.
-
-## Getting started
-
-1. Install a JDK, Git, and VS Code with Extension Pack for Java.
-2. Clone this repository in VS Code using Git: Clone.
-3. Read [the collaboration guide](CONTRIBUTING.md).
-4. Run the original source and record findings using [the audit worksheet](docs/README.md).
-
-Compile and run the original program from the repository root:
+To run the original legacy program for comparison:
 
 ```sh
 javac -d out/legacy legacy/UniversityLegacySystem.java
 java -cp out/legacy UniversityLegacySystem
 ```
 
-Compilation has not been verified in this setup.
+Both commands were tested on JDK 21.
+
+## Repository guide
+
+| Path | Purpose |
+| --- | --- |
+| `src/university/app/Main.java` | Console menu (options 0 to 7) and the program entry point |
+| `src/university/model/` | The person classes: `Person`, `Student`, `RegularUndergrad`, `GraduateStudent`, `ExchangeStudent`, `TeachingAssistant`, `ExternalAuditor` |
+| `src/university/capability/` | Capability interfaces: `Enrollable`, `Billable`, `Recordable`, `Clearable`, `SpecialUpdatable` |
+| `src/university/util/ConsoleInput.java` | Safe number input that asks again instead of crashing |
+| `legacy/UniversityLegacySystem.java` | Original professor-provided program, kept unchanged for comparison |
+| `docs/` | Documentation notes and AI-use record |
+
+## Design
+
+**Inheritance (IS-A)**
+
+```
+Person (abstract)
+├── Student (abstract)
+│   ├── RegularUndergrad
+│   ├── GraduateStudent
+│   ├── ExchangeStudent
+│   └── TeachingAssistant
+└── ExternalAuditor        (a Person, but not a Student: no credit units)
+```
+
+**Capabilities (CAN-DO)**
+
+- `Student` implements `Enrollable`, `Billable`, `Recordable` and `Clearable`, so all four student types have them.
+- `ExternalAuditor` implements the same four interfaces itself.
+- `GraduateStudent`, `ExchangeStudent` and `TeachingAssistant` also implement `SpecialUpdatable`, which menu option 7 uses.
+
+**Main changes from the legacy code**
+
+| Legacy problem | Refactored solution |
+| --- | --- |
+| Everything in one file | 14 files in 4 packages (`app`, `model`, `capability`, `util`) |
+| One fat interface forced on every class | Split into 4 small capability interfaces |
+| Public fields that any code could change | All fields `private`; changes go through methods and validated setters |
+| Unsafe casts in option 7 (`ClassCastException`) | `SpecialUpdatable` interface plus `instanceof` pattern matching, with no casts |
+| Letters typed for a number crashed the program | `ConsoleInput` asks again until a valid number is entered |
+| Bad index crashed option 7 | Index is checked before use |
+| Zero or negative units, payments and grants accepted | Rejected with an `[ERROR]` message |
+| Repeated listing code and fee numbers | `toListingLine()` written once in `Person`; grad fee constants shared with `TeachingAssistant` |
+
+## Known limitations
+
+We kept these behaviors from the legacy program on purpose so that valid input produces the same output:
+
+- The balance starts at 0 until tuition is assessed (option 4), and each new assessment recalculates the balance, so earlier payments are not carried over.
+- Paying more than the balance is allowed and gives a negative balance (a credit).
+- Dropping a course always subtracts 3 units for undergrad and grad students, and exchange students and TAs keep their units after a drop.
+- There is no menu option for dropping a course (the method exists but is not on the menu, same as legacy).
+- Exchange student and auditor grants are erased when tuition is recalculated.
 
 ## Deliverables
 
-- LaTeX manuscript using the professor-provided DCS template, with all required sections and appendices
-- Public GitHub repository containing the organized codebase and navigation instructions
-- Presentation and live demonstration, with all members prepared for defense questions
-
-Use Overleaf for the manuscript and VS Code Live Share for live group coding. Commit meaningful checkpoints to GitHub for version history.
+- LaTeX manuscript using the DCS template, with the required sections and appendices
+- This public GitHub repository
+- Presentation, live demonstration and oral defense
